@@ -156,11 +156,11 @@ class YOLODetector:
             cv2.putText(
                 frame,
                 label,
-                (box.x1, max(20, box.y1 - 8)),
+                (box.x1, max(10, box.y1 - 3)),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.5,
+                0.35,
                 (0, 255, 80),
-                2,
+                1,
                 cv2.LINE_AA,
             )
 
