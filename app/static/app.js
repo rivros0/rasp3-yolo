@@ -18,7 +18,7 @@ function drawBoxes(result) {
     return;
   }
   overlayEl.setAttribute("viewBox", "0 0 " + result.width + " " + result.height);
-  overlayEl.setAttribute("preserveAspectRatio", "none");
+  overlayEl.setAttribute("preserveAspectRatio", "xMidYMid meet");
   for (const detection of result.detections) {
     const box = detection.box;
     const x = Math.max(0, box.x1);
