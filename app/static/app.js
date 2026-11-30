@@ -40,12 +40,12 @@ function drawBoxes(result) {
     overlayEl.appendChild(rectangle);
 
     const label = detection.label + " " + Math.round(detection.confidence * 100) + "%";
-    const labelWidth = Math.min(result.width, Math.max(36, label.length * 6.5 + 10));
-    const labelHeight = 20;
+    const labelWidth = Math.min(result.width, Math.max(18, label.length * 3.25 + 5));
+    const labelHeight = 10;
     const labelX = Math.min(x, result.width - labelWidth);
     let labelY = y - labelHeight;
     if (labelY < 0) {
-      labelY = Math.min(y + 2, result.height - labelHeight);
+      labelY = Math.min(y + 1, result.height - labelHeight);
     }
     const background = document.createElementNS(svgNS, "rect");
     background.setAttribute("x", labelX);
@@ -55,9 +55,9 @@ function drawBoxes(result) {
     background.setAttribute("fill", "#42f5a7");
     overlayEl.appendChild(background);
     const text = document.createElementNS(svgNS, "text");
-    text.setAttribute("x", labelX + 5);
-    text.setAttribute("y", labelY + 14);
-    text.setAttribute("font-size", "12");
+    text.setAttribute("x", labelX + 2.5);
+    text.setAttribute("y", labelY + 7);
+    text.setAttribute("font-size", "6");
     text.setAttribute("font-weight", "bold");
     text.setAttribute("font-family", "sans-serif");
     text.setAttribute("fill", "#10231b");
