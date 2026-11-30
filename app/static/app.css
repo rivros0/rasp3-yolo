@@ -32,11 +32,15 @@ body {
 .video-panel {
   display: flex;
   flex-direction: column;
+  align-self: start;
   min-width: 0;
+  height: calc(100vh - 36px);
+  height: calc(100dvh - 36px);
   overflow: hidden;
 }
 
 .video-head {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -66,14 +70,20 @@ p {
 
 .video-stage {
   position: relative;
-  width: 100%;
+  flex: 1;
+  min-height: 0;
   background: #070808;
+}
+
+.video-stage:has(#stream[hidden]) {
+  display: none;
 }
 
 #stream {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
 }
 
 .box-overlay {
